@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "X-Translate",
+  "version": "1.0",
+  "description": "为 X (Twitter) 上的非中文推文添加一键翻译按钮",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://twitter.com/*",
+    "https://x.com/*",
+    "https://translate.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://twitter.com/*", "https://x.com/*"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}
